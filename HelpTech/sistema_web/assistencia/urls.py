@@ -20,4 +20,9 @@ urlpatterns = [
     # Adiciona a rota para a página de edição de funcionários, passando o ID do funcionário como parâmetro.
     path('funcionarios/excluir/<int:id>/', views.excluir_funcionario, name='excluir_funcionario'),
     # Adiciona a rota para a página de exclusão de funcionários, passando o ID do funcionário como parâmetro.
+    path('equipamentos/cadastrar/', views.cadastro_equipamento, name='cadastro_equipamento'),
+    # Adiciona a rota para a página de cadastro de equipamentos.
+    path('equipamentos/', views.lista_equipamentos, name='lista_equipamentos'),
+    path('equipamentos/editar/<int:id>/', views.editar_equipamento, name='editar_equipamento'),
+    path('equipamentos/excluir/<int:id>/', views.excluir_equipamento, name='excluir_equipamento'),
 ]

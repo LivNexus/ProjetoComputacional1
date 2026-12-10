@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Cliente, Funcionario
+from .models import Cliente, Funcionario, Equipamento, Celular, Computador, Servico, OrdemServico
 # Create your views here.
 
 # Função para renderizar a página inicial da aplicação.
@@ -131,4 +131,63 @@ def excluir_funcionario(request, id):
         request,
         'assistencia/excluir_funcionario.html',
         {'funcionario': funcionario}
+    )
+
+def cadastro_equipamento(request):
+    if request.method == 'POST':
+        marca = request.POST.get('marca')
+        modelo = request.POST.get('modelo')
+        numero_serie = request.POST.get('numero_serie')
+        defeito = request.POST.get('defeito')
+
+        Equipamento.objects.create(
+            marca=marca,
+            modelo=modelo,
+            numero_serie=numero_serie,
+            defeito=defeito
+        )
+
+        return redirect('cadastro_equipamento')
+
+    return render(request, 'assistencia/cadastro_equipamento.html')
+
+def lista_equipamentos(request):
+    equipamentos = Equipamento.objects.all()
+
+    return render(
+        request,
+        'assistencia/lista_equipamentos.html',
+        {'equipamentos': equipamentos}
+    )
+
+def editar_equipamento(request, id):
+    equipamento = get_object_or_404(Equipamento, id=id)
+
+    if request.method == 'POST':
+        equipamento.marca = request.POST.get('marca')
+        equipamento.modelo = request.POST.get('modelo')
+        equipamento.numero_serie = request.POST.get('numero_serie')
+        equipamento.defeito = request.POST.get('defeito')
+
+        equipamento.save()
+
+        return redirect('lista_equipamentos')
+
+    return render(
+        request,
+        'assistencia/editar_equipamento.html',
+        {'equipamento': equipamento}
+    )
+
+def excluir_equipamento(request, id):
+    equipamento = get_object_or_404(Equipamento, id=id)
+
+    if request.method == 'POST':
+        equipamento.delete()
+        return redirect('lista_equipamentos')
+
+    return render(
+        request,
+        'assistencia/excluir_equipamento.html',
+        {'equipamento': equipamento}
     )
