@@ -16,6 +16,8 @@ Repositório criado para o projeto computacional da matéria Programação Orien
 + Herança
 + Abstração
 + Polimorfismo
++ Interfaces Gráficas
++ Persistência de dados
 
 <h3>🔧 Tecnologias Utillizadas:</h3>
 
@@ -28,12 +30,17 @@ Repositório criado para o projeto computacional da matéria Programação Orien
 ```
 HelpTech/
 │   ├── enums            
-│   └── models                     
-└── docs/
-    └── main.py
+│   ├── models
+│   └── sistema_web/
+│       └── assistencia
+│       └── config
+│       └── venv
+│       └── manage.py                    
+└── main.py
 
 Projeto_doc/
 └── docs/
     ├── Diagrama_de_Classes.png       
-    └── Relatorio.pdf
+    └── Relatorio(V.1).pdf
+    └── Relatorio(V.2).pdf
 ```
