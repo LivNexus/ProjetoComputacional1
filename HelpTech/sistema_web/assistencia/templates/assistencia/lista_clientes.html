@@ -1,0 +1,59 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>HelpTech</h1>
+        <p>Clientes cadastrados</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/clientes/cadastrar/">Cadastrar Cliente</a>
+        <a href="/clientes/">Listar Clientes</a>
+    </nav>
+
+    <main>
+        <div class="conteudo">
+            <th>Ações</th>
+            <h2>Lista de Clientes</h2>
+
+            {% if clientes %}
+                <table>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Telefone</th>
+                        <th>Endereço</th>
+                        <th>Ações</th>
+                    </tr>
+
+                    {% for cliente in clientes %}
+                    <tr>
+                        <td>{{ cliente.nome }}</td>
+                        <td>{{ cliente.cpf }}</td>
+                        <td>{{ cliente.telefone }}</td>
+                        <td>{{ cliente.endereco }}</td>
+                        <td> <a href="{% url 'editar_cliente' cliente.id %}">Editar</a> |
+                            <a href="{% url 'excluir_cliente' cliente.id %}">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>Nenhum cliente cadastrado.</p>
+            {% endif %}
+
+        </div>
+    </main>
+
+</body>
+</html>

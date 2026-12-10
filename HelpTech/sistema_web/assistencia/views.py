@@ -1,5 +1,72 @@
-from django.shortcuts import render
-
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Cliente
 # Create your views here.
+
+# Função para renderizar a página inicial da aplicação.
 def inicio(request):
     return render(request, 'assistencia/inicio.html')
+
+# Função para cadastrar um novo cliente. Ela verifica se o método da requisição é POST, pega os dados do formulário e cria um novo registro no banco de dados.
+def cadastro_cliente(request):
+    if request.method == 'POST': # verifica se o formulário foi enviado.
+        nome = request.POST.get('nome')
+        cpf = request.POST.get('cpf')            #Pega o conteúdo digitado em cada campo.
+        telefone = request.POST.get('telefone')
+        endereco = request.POST.get('endereco')
+
+        Cliente.objects.create( #Cria e salva um cliente no banco de dados
+            nome=nome,
+            cpf=cpf,
+            telefone=telefone,
+            endereco=endereco
+        ) 
+
+        return redirect('cadastro_cliente') # Retorna à página de cadastro depois de salvar.
+
+    return render(request, 'assistencia/cadastro_cliente.html')
+
+# Busca todos os clientes salvos no banco de dados e envia os registros para o HTML.
+def lista_clientes(request):
+    clientes = Cliente.objects.all()
+
+    return render(
+        request,
+        'assistencia/lista_clientes.html',
+        {'clientes': clientes}
+    )
+
+# Função para editar um cliente, Ela busca o cliente pelo ID e atualiza os campos com os novos valores enviados pelo formulário.
+def editar_cliente(request, id):
+    cliente = get_object_or_404(Cliente, id=id)
+
+    if request.method == 'POST':
+        cliente.nome = request.POST.get('nome')
+        cliente.cpf = request.POST.get('cpf')
+        cliente.telefone = request.POST.get('telefone')
+        cliente.endereco = request.POST.get('endereco')
+
+        cliente.save()
+
+        return redirect('lista_clientes')
+
+    return render(
+        request,
+        'assistencia/editar_cliente.html',
+        {'cliente': cliente}
+    )
+
+# Função para excluir um cliente, Ela apresenta uma confirmação antes de excluir. 
+# O cliente só será removido quando o usuário clicar no botão de confirmação.
+def excluir_cliente(request, id):
+    cliente = get_object_or_404(Cliente, id=id)
+
+    if request.method == 'POST':
+        cliente.delete()
+        return redirect('lista_clientes')
+
+    return render(
+        request,
+        'assistencia/excluir_cliente.html',
+        {'cliente': cliente}
+    )
+

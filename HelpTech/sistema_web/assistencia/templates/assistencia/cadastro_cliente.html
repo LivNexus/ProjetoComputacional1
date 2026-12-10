@@ -1,0 +1,48 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>HelpTech</h1>
+        <p>Cadastro de Clientes</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/clientes/cadastrar/">Cadastrar Cliente</a>
+    </nav>
+
+    <main>
+        <div class="conteudo">
+            <h2>Novo Cliente</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Nome:</label><br>
+                <input type="text" name="nome" required><br><br>
+
+                <label>CPF:</label><br>
+                <input type="text" name="cpf" required><br><br>
+
+                <label>Telefone:</label><br>
+                <input type="text" name="telefone" required><br><br>
+
+                <label>Endereço:</label><br>
+                <input type="text" name="endereco" required><br><br>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>
