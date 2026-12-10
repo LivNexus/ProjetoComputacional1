@@ -23,6 +23,7 @@
 
     <main>
         <div class="conteudo">
+            <th>Ações</th>
             <h2>Lista de Clientes</h2>
 
             {% if clientes %}
@@ -32,6 +33,7 @@
                         <th>CPF</th>
                         <th>Telefone</th>
                         <th>Endereço</th>
+                        <th>Ações</th>
                     </tr>
 
                     {% for cliente in clientes %}
@@ -40,6 +42,9 @@
                         <td>{{ cliente.cpf }}</td>
                         <td>{{ cliente.telefone }}</td>
                         <td>{{ cliente.endereco }}</td>
+                        <td> <a href="{% url 'editar_cliente' cliente.id %}">Editar</a> |
+                            <a href="{% url 'excluir_cliente' cliente.id %}">Excluir</a>
+                        </td>
                     </tr>
                     {% endfor %}
                 </table>
