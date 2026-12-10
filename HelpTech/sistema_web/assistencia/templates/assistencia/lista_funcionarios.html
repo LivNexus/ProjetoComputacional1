@@ -1,0 +1,57 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionários - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>HelpTech</h1>
+        <p>Funcionários cadastrados</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/clientes/">Clientes</a>
+        <a href="/funcionarios/cadastrar/">Cadastrar Funcionário</a>
+    </nav>
+
+    <main>
+        <div class="conteudo">
+            <h2>Lista de Funcionários</h2>
+
+            <table>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>Matrícula</th>
+                    <th>Especialidade</th>
+                    <th>Ações</th>
+                </tr>
+
+                {% for funcionario in funcionarios %}
+                <tr>
+                    <td>{{ funcionario.nome }}</td>
+                    <td>{{ funcionario.cpf }}</td>
+                    <td>{{ funcionario.telefone }}</td>
+                    <td>{{ funcionario.matricula }}</td>
+                    <td>{{ funcionario.especialidade }}</td>
+                    <td>
+                        <a href="/funcionarios/editar/{{ funcionario.id }}/">Editar</a> |
+                        <a href="/funcionarios/excluir/{{ funcionario.id }}/">Excluir</a>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Nenhum funcionário cadastrado.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </main>
+</body>
+</html>

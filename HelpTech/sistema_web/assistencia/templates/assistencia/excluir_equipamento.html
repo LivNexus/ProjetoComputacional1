@@ -1,0 +1,34 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Equipamento - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>HelpTech</h1>
+        <p>Excluir Equipamento</p>
+    </header>
+
+    <main>
+        <div class="conteudo">
+            <h2>Confirmar exclusão</h2>
+
+            <p>Tem certeza que deseja excluir o equipamento
+                <strong>{{ equipamento.marca }} {{ equipamento.modelo }}</strong>?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit">Sim, excluir</button>
+            </form>
+
+            <a href="/equipamentos/">Cancelar</a>
+        </div>
+    </main>
+</body>
+</html>
