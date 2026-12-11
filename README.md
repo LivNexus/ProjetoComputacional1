@@ -20,7 +20,10 @@ Repositório criado para o projeto computacional da matéria Programação Orien
 + Persistência de dados
 
 <h3>🔧 Tecnologias Utillizadas:</h3>
-
++ Django – framework utilizado para desenvolver a aplicação web.
++ HTML – estrutura das páginas da interface.
++ CSS – estilização das páginas.
++ SQLite – banco de dados utilizado para persistência.
 + Python – linguagem utilizada no desenvolvimento do sistema;
 + Visual Studio Code (VS Code) – ambiente utilizado para desenvolvimento e edição do código;
 + Lucidchart - utilizado para elaboração do Diagrama de Classes
