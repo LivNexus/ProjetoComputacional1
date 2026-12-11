@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Ordem de Serviço - HelpTech\</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>HelpTech</h1>
+    <p>Editar Ordem de Serviço</p>
+</header>
+<nav>
+    <a href="/">Início</a>
+    <a href="/ordens-servico/">Ordens de Serviço</a>
+</nav>
+
+<main>
+    <div class="conteudo">
+        <h2>Editar OS #{{ ordem.numero }}</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Cliente:</label><br>
+            <select name="cliente" required>
+                {% for cliente in clientes %}
+                <option value="{{ cliente.id }}" {% if cliente.id == ordem.cliente.id %}selected{% endif %}>
+                    {{ cliente.nome }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Funcionário:</label><br>
+            <select name="funcionario" required>
+                {% for funcionario in funcionarios %}
+                <option value="{{ funcionario.id }}" {% if funcionario.id == ordem.funcionario.id %}selected{% endif %}>
+                    {{ funcionario.nome }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Equipamento:</label><br>
+            <select name="equipamento" required>
+                {% for equipamento in equipamentos %}
+                <option value="{{ equipamento.id }}" {% if equipamento.id == ordem.equipamento.id %}selected{% endif %}>
+                    {{ equipamento.marca }} {{ equipamento.modelo }} - {{ equipamento.numero_serie }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Serviço:</label><br>
+            <select name="servico" required>
+                {% for servico in servicos %}
+                <option value="{{ servico.id }}" {% if servico.id == ordem.servico.id %}selected{% endif %}>
+                    {{ servico.descricao }} - R$ {{ servico.valor }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Status:</label><br>
+            <select name="status" required>
+                {% for valor, descricao in status_choices %}
+                <option value="{{ valor }}" {% if valor == ordem.status %}selected{% endif %}>
+                    {{ descricao }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <button type="submit">Salvar Alterações</button>
+            <a href="{% url 'lista_ordens_servico' %}">Cancelar</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

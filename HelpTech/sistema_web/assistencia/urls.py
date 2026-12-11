@@ -25,4 +25,28 @@ urlpatterns = [
     path('equipamentos/', views.lista_equipamentos, name='lista_equipamentos'),
     path('equipamentos/editar/<int:id>/', views.editar_equipamento, name='editar_equipamento'),
     path('equipamentos/excluir/<int:id>/', views.excluir_equipamento, name='excluir_equipamento'),
+    path('computadores/cadastrar/', views.cadastro_computador, name='cadastro_computador'),
+    # Adiciona a rota para a página de cadastro de computadores.
+    path('computadores/', views.lista_computadores, name='lista_computadores'),
+    # Adiciona a rota para a página de listagem de computadores.
+    path('computadores/editar/<int:id>/', views.editar_computador, name='editar_computador'),
+    path('computadores/excluir/<int:id>/', views.excluir_computador, name='excluir_computador'),
+    # Adiciona a rota para a página de edição de computadores, passando o ID do computador como parâmetro.
+    path('computadores/editar/<int:id>/', views.editar_computador, name='editar_computador'),
+    path('computadores/excluir/<int:id>/', views.excluir_computador, name='excluir_computador'),
+    # Adiciona a rota para a página de exclusão de computadores, passando o ID do computador como parâmetro.
+    path('celulares/cadastrar/', views.cadastro_celular, name='cadastro_celular'),
+    path('celulares/', views.lista_celulares, name='lista_celulares'),
+    path('celulares/editar/<int:id>/', views.editar_celular, name='editar_celular'),
+    path('celulares/excluir/<int:id>/', views.excluir_celular, name='excluir_celular'),
+    # Adiciona a rota para a página de cadastro de serviços.
+    path('servicos/cadastrar/', views.cadastro_servico, name='cadastro_servico'),
+    path('servicos/', views.lista_servicos, name='lista_servicos'),
+    path('servicos/editar/<int:id>/', views.editar_servico, name='editar_servico'),
+    path('servicos/excluir/<int:id>/', views.excluir_servico, name='excluir_servico'),
+    # Adiciona a rota para a página de cadastro de ordens de serviço.
+    path('ordens-servico/cadastrar/', views.cadastro_ordem_servico, name='cadastro_ordem_servico'),
+    path('ordens-servico/', views.lista_ordens_servico, name='lista_ordens_servico'),
+    path('ordens-servico/editar/<int:numero>/', views.editar_ordem_servico, name='editar_ordem_servico'),
+    path('ordens-servico/excluir/<int:numero>/', views.excluir_ordem_servico, name='excluir_ordem_servico'),
 ]

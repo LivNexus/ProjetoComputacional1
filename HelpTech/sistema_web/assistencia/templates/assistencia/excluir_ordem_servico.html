@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Ordem de Serviço - HelpTech\</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>HelpTech\</h1>
+    <p>Excluir Ordem de Serviço\</p>
+</header>
+<nav>
+    <a href="/">Início</a>
+    <a href="/ordens-servico/">Ordens de Serviço</a>
+</nav>
+
+<main>
+    <div class="conteudo">
+        <h2>Confirmar exclusão</h2>
+
+        <p>Tem certeza de que deseja excluir a seguinte ordem de serviço?</p>
+
+        <p><strong>Número:</strong> {{ ordem.numero }}</p>
+        <p><strong>Cliente:</strong> {{ ordem.cliente.nome }}</p>
+        <p><strong>Funcionário:</strong> {{ ordem.funcionario.nome }}</p>
+        <p><strong>Equipamento:</strong> {{ ordem.equipamento.marca }} {{ ordem.equipamento.modelo }}</p>
+        <p><strong>Serviço:</strong> {{ ordem.servico.descricao }}</p>
+        <p><strong>Status:</strong> {{ ordem.get_status_display }}</p>
+        <p><strong>Valor:</strong> R$ {{ ordem.valor }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Confirmar exclusão</button>
+            <a href="{% url 'lista_ordens_servico' %}">Cancelar</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

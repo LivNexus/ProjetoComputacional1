@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordens de Serviço - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>HelpTech</h1>
+        <p>Ordens de Serviço cadastradas</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/ordens-servico/cadastrar/">Cadastrar Ordem de Serviço</a>
+    </nav>
+
+    <main>
+        <div class="conteudo">
+            <h2>Lista de Ordens de Serviço</h2>
+
+            <table>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Funcionário</th>
+                    <th>Equipamento</th>
+                    <th>Serviço</th>
+                    <th>Status</th>
+                    <th>Valor</th>
+                    <th>Ações</th>
+                </tr>
+
+                {% for ordem in ordens %}
+                <tr>
+                    <td>{{ ordem.numero }}</td>
+                    <td>{{ ordem.cliente.nome }}</td>
+                    <td>{{ ordem.funcionario.nome }}</td>
+                    <td>
+                        {{ ordem.equipamento.marca }}
+                        {{ ordem.equipamento.modelo }}
+                    </td>
+                    <td>{{ ordem.servico.descricao }}</td>
+                    <td>{{ ordem.get_status_display }}</td>
+                    <td>R$ {{ ordem.valor }}</td>
+                    <td>
+                        <a href="{% url 'editar_ordem_servico' ordem.numero %}">Editar</a> |
+                        <a href="{% url 'excluir_ordem_servico' ordem.numero %}">Excluir</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">Nenhuma ordem de serviço cadastrada.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </main>
+</body>
+</html>

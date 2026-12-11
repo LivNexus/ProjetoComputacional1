@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Ordem de Serviço - HelpTech\</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>HelpTech</h1>
+    <p>Cadastro de Ordem de Serviço</p>
+</header>
+
+<nav>
+    <a href="/">Início</a>
+    <a href="/ordens-servico/">Ordens de Serviço</a>
+</nav>
+
+<main>
+    <div class="conteudo">
+        <h2>Nova Ordem de Serviço</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Cliente:</label><br>
+            <select name="cliente" required>
+                <option value="">Selecione um cliente</option>
+                {% for cliente in clientes %}
+                <option value="{{ cliente.id }}">{{ cliente.nome }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Funcionário:</label><br>
+            <select name="funcionario" required>
+                <option value="">Selecione um funcionário</option>
+                {% for funcionario in funcionarios %}
+                <option value="{{ funcionario.id }}">{{ funcionario.nome }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Equipamento:</label><br>
+            <select name="equipamento" required>
+                <option value="">Selecione um equipamento</option>
+                {% for equipamento in equipamentos %}
+                <option value="{{ equipamento.id }}">
+                    {{ equipamento.marca }} {{ equipamento.modelo }} - {{ equipamento.numero_serie }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Serviço:</label><br>
+            <select name="servico" required>
+                <option value="">Selecione um serviço</option>
+                {% for servico in servicos %}
+                <option value="{{ servico.id }}">
+                    {{ servico.descricao }} - R$ {{ servico.valor }}
+                </option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Status:</label><br>
+            <select name="status" required>
+                {% for valor, descricao in status_choices %}
+                <option value="{{ valor }}">{{ descricao }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <button type="submit">Cadastrar Ordem de Serviço</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>
