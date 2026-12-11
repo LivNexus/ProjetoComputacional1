@@ -1,0 +1,22 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Editar serviço</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Descrição:</label>
+    <input type="text" name="descricao"
+           value="{{ servico.descricao }}" required>
+
+    <label>Valor (R$):</label>
+    <input type="number" name="valor"
+           value="{{ servico.valor }}" step="0.01" min="0" required>
+
+    <button type="submit">Salvar alterações</button>
+</form>
+
+<a href="{% url 'lista_servicos' %}">Voltar</a>
+{% endblock %}

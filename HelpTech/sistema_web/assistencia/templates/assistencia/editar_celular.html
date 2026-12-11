@@ -1,0 +1,33 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Editar celular</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Marca:</label>
+    <input type="text" name="marca"
+           value="{{ celular.equipamento.marca }}" required>
+
+    <label>Modelo:</label>
+    <input type="text" name="modelo"
+           value="{{ celular.equipamento.modelo }}" required>
+
+    <label>Número de série:</label>
+    <input type="text" name="numero_serie"
+           value="{{ celular.equipamento.numero_serie }}" required>
+
+    <label>Defeito:</label>
+    <textarea name="defeito" required>{{ celular.equipamento.defeito }}</textarea>
+
+    <label>Sistema operacional:</label>
+    <input type="text" name="sistema_operacional"
+           value="{{ celular.sistema_operacional }}" required>
+
+    <button type="submit">Salvar alterações</button>
+</form>
+
+<a href="{% url 'lista_celulares' %}">Voltar</a>
+{% endblock %}

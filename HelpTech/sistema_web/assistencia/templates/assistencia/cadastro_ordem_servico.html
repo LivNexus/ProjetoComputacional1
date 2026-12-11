@@ -1,0 +1,62 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Cadastrar ordem de serviço</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Cliente:</label>
+    <select name="cliente" required>
+        <option value="">Selecione um cliente</option>
+        {% for cliente in clientes %}
+        <option value="{{ cliente.id }}">
+            {{ cliente.nome }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Funcionário responsável:</label>
+    <select name="funcionario" required>
+        <option value="">Selecione um funcionário</option>
+        {% for funcionario in funcionarios %}
+        <option value="{{ funcionario.id }}">
+            {{ funcionario.nome }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Equipamento:</label>
+    <select name="equipamento" required>
+        <option value="">Selecione um equipamento</option>
+        {% for equipamento in equipamentos %}
+        <option value="{{ equipamento.id }}">
+            {{ equipamento.marca }} {{ equipamento.modelo }}
+            - {{ equipamento.numero_serie }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Serviço:</label>
+    <select name="servico" required>
+        <option value="">Selecione um serviço</option>
+        {% for servico in servicos %}
+        <option value="{{ servico.id }}">
+            {{ servico.descricao }} - R$ {{ servico.valor }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Status:</label>
+    <select name="status" required>
+        {% for valor, descricao in status_choices %}
+        <option value="{{ valor }}">{{ descricao }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Cadastrar ordem de serviço</button>
+</form>
+
+<a href="{% url 'lista_ordens_servico' %}">Voltar</a>
+{% endblock %}

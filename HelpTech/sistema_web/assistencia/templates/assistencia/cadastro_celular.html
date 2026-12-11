@@ -1,0 +1,29 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Cadastrar celular</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Marca:</label>
+    <input type="text" name="marca" required>
+
+    <label>Modelo:</label>
+    <input type="text" name="modelo" required>
+
+    <label>Número de série:</label>
+    <input type="text" name="numero_serie" required>
+
+    <label>Defeito:</label>
+    <textarea name="defeito" required></textarea>
+
+    <label>Sistema operacional:</label>
+    <input type="text" name="sistema_operacional" required>
+
+    <button type="submit">Cadastrar celular</button>
+</form>
+
+<a href="{% url 'lista_celulares' %}">Voltar</a>
+{% endblock %}

@@ -1,0 +1,31 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Serviços cadastrados</h2>
+
+<a href="{% url 'cadastro_servico' %}">Cadastrar novo serviço</a>
+
+<table>
+    <tr>
+        <th>Descrição</th>
+        <th>Valor</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for servico in servicos %}
+    <tr>
+        <td>{{ servico.descricao }}</td>
+        <td>R$ {{ servico.valor }}</td>
+        <td>
+            <a href="{% url 'editar_servico' servico.id %}">Editar</a> |
+            <a href="{% url 'excluir_servico' servico.id %}">Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">Nenhum serviço cadastrado.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

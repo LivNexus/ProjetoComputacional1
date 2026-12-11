@@ -1,0 +1,20 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Excluir computador</h2>
+
+<p>Deseja realmente excluir este computador?</p>
+
+<p>
+    {{ computador.equipamento.marca }}
+    {{ computador.equipamento.modelo }}
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Confirmar exclusão</button>
+</form>
+
+<a href="{% url 'lista_computadores' %}">Cancelar</a>
+{% endblock %}

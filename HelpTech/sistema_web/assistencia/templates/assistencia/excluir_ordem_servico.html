@@ -1,0 +1,20 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Excluir ordem de serviço</h2>
+
+<p>Deseja realmente excluir esta ordem de serviço?</p>
+
+<p><strong>Número:</strong> {{ ordem.numero }}</p>
+<p><strong>Cliente:</strong> {{ ordem.cliente.nome }}</p>
+<p><strong>Serviço:</strong> {{ ordem.servico.descricao }}</p>
+<p><strong>Valor:</strong> R$ {{ ordem.valor }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Confirmar exclusão</button>
+</form>
+
+<a href="{% url 'lista_ordens_servico' %}">Cancelar</a>
+{% endblock %}

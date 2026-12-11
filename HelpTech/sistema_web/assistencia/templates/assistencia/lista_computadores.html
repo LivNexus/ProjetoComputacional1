@@ -1,0 +1,39 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Computadores cadastrados</h2>
+
+<a href="{% url 'cadastro_computador' %}">Cadastrar novo computador</a>
+
+<table>
+    <tr>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Número de série</th>
+        <th>Defeito</th>
+        <th>Tipo</th>
+        <th>Processador</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for computador in computadores %}
+    <tr>
+        <td>{{ computador.equipamento.marca }}</td>
+        <td>{{ computador.equipamento.modelo }}</td>
+        <td>{{ computador.equipamento.numero_serie }}</td>
+        <td>{{ computador.equipamento.defeito }}</td>
+        <td>{{ computador.tipo }}</td>
+        <td>{{ computador.processador }}</td>
+        <td>
+            <a href="{% url 'editar_computador' computador.id %}">Editar</a> |
+            <a href="{% url 'excluir_computador' computador.id %}">Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">Nenhum computador cadastrado.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Excluir serviço</h2>
+
+<p>Deseja realmente excluir este serviço?</p>
+
+<p>{{ servico.descricao }} - R$ {{ servico.valor }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Confirmar exclusão</button>
+</form>
+
+<a href="{% url 'lista_servicos' %}">Cancelar</a>
+{% endblock %}

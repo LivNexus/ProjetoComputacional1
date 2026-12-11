@@ -1,0 +1,51 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Ordens de serviço</h2>
+
+<a href="{% url 'cadastro_ordem_servico' %}">
+    Cadastrar nova ordem
+</a>
+
+<table>
+    <tr>
+        <th>Número</th>
+        <th>Cliente</th>
+        <th>Funcionário</th>
+        <th>Equipamento</th>
+        <th>Serviço</th>
+        <th>Status</th>
+        <th>Valor</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for ordem in ordens %}
+    <tr>
+        <td>{{ ordem.numero }}</td>
+        <td>{{ ordem.cliente.nome }}</td>
+        <td>{{ ordem.funcionario.nome }}</td>
+        <td>
+            {{ ordem.equipamento.marca }}
+            {{ ordem.equipamento.modelo }}
+        </td>
+        <td>{{ ordem.servico.descricao }}</td>
+        <td>{{ ordem.get_status_display }}</td>
+        <td>R$ {{ ordem.valor }}</td>
+        <td>
+            <a href="{% url 'editar_ordem_servico' ordem.numero %}">
+                Editar
+            </a>
+            |
+            <a href="{% url 'excluir_ordem_servico' ordem.numero %}">
+                Excluir
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="8">Nenhuma ordem de serviço cadastrada.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,32 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Cadastrar computador</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Marca:</label>
+    <input type="text" name="marca" required>
+
+    <label>Modelo:</label>
+    <input type="text" name="modelo" required>
+
+    <label>Número de série:</label>
+    <input type="text" name="numero_serie" required>
+
+    <label>Defeito:</label>
+    <textarea name="defeito" required></textarea>
+
+    <label>Tipo:</label>
+    <input type="text" name="tipo" required>
+
+    <label>Processador:</label>
+    <input type="text" name="processador" required>
+
+    <button type="submit">Cadastrar computador</button>
+</form>
+
+<a href="{% url 'lista_computadores' %}">Voltar</a>
+{% endblock %}

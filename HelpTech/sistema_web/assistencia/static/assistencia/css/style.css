@@ -99,3 +99,44 @@ tr:hover {
 .conteudo {
     max-width: 1000px;
 }
+
+
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+nav a {
+    display: inline-block;
+    margin: 7px 10px;
+}
+
+.conteudo a {
+    color: #245779;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.conteudo a:hover {
+    text-decoration: underline;
+}
+
+table {
+    font-size: 14px;
+}
+
+td a {
+    white-space: nowrap;
+}

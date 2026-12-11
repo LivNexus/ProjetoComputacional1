@@ -1,0 +1,65 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Editar ordem de serviço #{{ ordem.numero }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Cliente:</label>
+    <select name="cliente" required>
+        {% for cliente in clientes %}
+        <option value="{{ cliente.id }}"
+            {% if cliente.id == ordem.cliente_id %}selected{% endif %}>
+            {{ cliente.nome }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Funcionário responsável:</label>
+    <select name="funcionario" required>
+        {% for funcionario in funcionarios %}
+        <option value="{{ funcionario.id }}"
+            {% if funcionario.id == ordem.funcionario_id %}selected{% endif %}>
+            {{ funcionario.nome }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Equipamento:</label>
+    <select name="equipamento" required>
+        {% for equipamento in equipamentos %}
+        <option value="{{ equipamento.id }}"
+            {% if equipamento.id == ordem.equipamento_id %}selected{% endif %}>
+            {{ equipamento.marca }} {{ equipamento.modelo }}
+            - {{ equipamento.numero_serie }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Serviço:</label>
+    <select name="servico" required>
+        {% for servico in servicos %}
+        <option value="{{ servico.id }}"
+            {% if servico.id == ordem.servico_id %}selected{% endif %}>
+            {{ servico.descricao }} - R$ {{ servico.valor }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Status:</label>
+    <select name="status" required>
+        {% for valor, descricao in status_choices %}
+        <option value="{{ valor }}"
+            {% if valor == ordem.status %}selected{% endif %}>
+            {{ descricao }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Salvar alterações</button>
+</form>
+
+<a href="{% url 'lista_ordens_servico' %}">Voltar</a>
+{% endblock %}

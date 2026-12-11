@@ -1,0 +1,37 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Celulares cadastrados</h2>
+
+<a href="{% url 'cadastro_celular' %}">Cadastrar novo celular</a>
+
+<table>
+    <tr>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Número de série</th>
+        <th>Defeito</th>
+        <th>Sistema operacional</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for celular in celulares %}
+    <tr>
+        <td>{{ celular.equipamento.marca }}</td>
+        <td>{{ celular.equipamento.modelo }}</td>
+        <td>{{ celular.equipamento.numero_serie }}</td>
+        <td>{{ celular.equipamento.defeito }}</td>
+        <td>{{ celular.sistema_operacional }}</td>
+        <td>
+            <a href="{% url 'editar_celular' celular.id %}">Editar</a> |
+            <a href="{% url 'excluir_celular' celular.id %}">Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">Nenhum celular cadastrado.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

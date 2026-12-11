@@ -1,0 +1,21 @@
+
+{% extends 'assistencia/base.html' %}
+
+{% block conteudo %}
+<h2>Excluir celular</h2>
+
+<p>Deseja realmente excluir este celular?</p>
+
+<p>
+    {{ celular.equipamento.marca }}
+    {{ celular.equipamento.modelo }}
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Confirmar exclusão</button>
+</form>
+
+<a href="{% url 'lista_celulares' %}">Cancelar</a>
+{% endblock %}
+
