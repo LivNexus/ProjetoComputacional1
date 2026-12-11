@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Celular - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>HelpTech</h1>
+        <p>Excluir Celular</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/celulares/">Celulares</a>
+    </nav>
+
+    <main>
+        <div class="conteudo">
+            <h2>Confirmar Exclusão</h2>
+
+            <p>Tem certeza de que deseja excluir este celular?</p>
+
+            <p>
+                <strong>Marca:</strong> {{ celular.equipamento.marca }}
+            </p>
+
+            <p>
+                <strong>Modelo:</strong> {{ celular.equipamento.modelo }}
+            </p>
+
+            <p>
+                <strong>Número de Série:</strong> {{ celular.equipamento.numero_serie }}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit">Confirmar Exclusão</button>
+            </form>
+
+            <br>
+
+            <a href="{% url 'lista_celulares' %}">Cancelar</a>
+        </div>
+    </main>
+</body>
+</html>

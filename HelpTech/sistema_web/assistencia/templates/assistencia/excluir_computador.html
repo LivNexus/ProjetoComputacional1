@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Computador - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>HelpTech</h1>
+        <p>Excluir Computador</p>
+    </header>
+
+    <main>
+        <div class="conteudo">
+            <h2>Confirmar exclusão</h2>
+
+            <p>
+                Tem certeza de que deseja excluir o computador
+                {{ computador.equipamento.marca }}
+                {{ computador.equipamento.modelo }}?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit">Sim, excluir</button>
+            </form>
+
+            <a href="{% url 'lista_computadores' %}">Cancelar</a>
+        </div>
+    </main>
+</body>
+</html>

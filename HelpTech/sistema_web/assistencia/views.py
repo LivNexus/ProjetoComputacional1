@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import (Cliente, Funcionario, Equipamento, Celular, Computador, Servico, OrdemServico)
+from django.db import transaction
+from .models import Cliente, Funcionario, Equipamento, Celular, Computador, Servico, OrdemServico
 # Create your views here.
 
 # Função para renderizar a página inicial da aplicação.
@@ -190,4 +191,357 @@ def excluir_equipamento(request, id):
         request,
         'assistencia/excluir_equipamento.html',
         {'equipamento': equipamento}
+    )
+
+# Funções para gerenciar computadores e celulares
+def cadastro_computador(request):
+    if request.method == 'POST':
+        marca = request.POST.get('marca')
+        modelo = request.POST.get('modelo')
+        numero_serie = request.POST.get('numero_serie')
+        defeito = request.POST.get('defeito')
+        tipo = request.POST.get('tipo')
+        processador = request.POST.get('processador')
+
+        with transaction.atomic():
+            equipamento = Equipamento.objects.create(
+                marca=marca,
+                modelo=modelo,
+                numero_serie=numero_serie,
+                defeito=defeito
+            )
+
+            Computador.objects.create(
+                equipamento=equipamento,
+                tipo=tipo,
+                processador=processador
+            )
+
+        return redirect('lista_computadores')
+
+    return render(request, 'assistencia/cadastro_computador.html')
+
+def lista_computadores(request):
+    computadores = Computador.objects.select_related('equipamento').all()
+
+    return render(
+        request,
+        'assistencia/lista_computadores.html',
+        {'computadores': computadores}
+    )
+
+def editar_computador(request, id):
+    computador = get_object_or_404(
+        Computador.objects.select_related('equipamento'),
+        id=id
+    )
+
+    equipamento = computador.equipamento
+
+    if request.method == 'POST':
+        with transaction.atomic():
+            equipamento.marca = request.POST.get('marca')
+            equipamento.modelo = request.POST.get('modelo')
+            equipamento.numero_serie = request.POST.get('numero_serie')
+            equipamento.defeito = request.POST.get('defeito')
+            equipamento.save()
+
+            computador.tipo = request.POST.get('tipo')
+            computador.processador = request.POST.get('processador')
+            computador.save()
+
+        return redirect('lista_computadores')
+
+    return render(
+        request,
+        'assistencia/editar_computador.html',
+        {'computador': computador}
+    )
+
+def excluir_computador(request, id):
+    computador = get_object_or_404(
+        Computador.objects.select_related('equipamento'),
+        id=id
+    )
+
+    if request.method == 'POST':
+        computador.equipamento.delete()
+        return redirect('lista_computadores')
+
+    return render(
+        request,
+        'assistencia/excluir_computador.html',
+        {'computador': computador}
+    )
+
+
+def cadastro_celular(request):
+    if request.method == 'POST':
+        marca = request.POST.get('marca')
+        modelo = request.POST.get('modelo')
+        numero_serie = request.POST.get('numero_serie')
+        defeito = request.POST.get('defeito')
+        sistema_operacional = request.POST.get('sistema_operacional')
+
+        with transaction.atomic():
+            equipamento = Equipamento.objects.create(
+                marca=marca,
+                modelo=modelo,
+                numero_serie=numero_serie,
+                defeito=defeito
+            )
+
+            Celular.objects.create(
+                equipamento=equipamento,
+                sistema_operacional=sistema_operacional
+            )
+
+        return redirect('lista_celulares')
+
+    return render(request, 'assistencia/cadastro_celular.html')
+
+
+def lista_celulares(request):
+    celulares = Celular.objects.select_related('equipamento').all()
+
+    return render(
+        request,
+        'assistencia/lista_celulares.html',
+        {'celulares': celulares}
+    )
+
+
+def editar_celular(request, id):
+    celular = get_object_or_404(
+        Celular.objects.select_related('equipamento'),
+        id=id
+    )
+
+    equipamento = celular.equipamento
+
+    if request.method == 'POST':
+        with transaction.atomic():
+            equipamento.marca = request.POST.get('marca')
+            equipamento.modelo = request.POST.get('modelo')
+            equipamento.numero_serie = request.POST.get('numero_serie')
+            equipamento.defeito = request.POST.get('defeito')
+            equipamento.save()
+
+            celular.sistema_operacional = request.POST.get('sistema_operacional')
+            celular.save()
+
+        return redirect('lista_celulares')
+
+    return render(
+        request,
+        'assistencia/editar_celular.html',
+        {'celular': celular}
+    )
+
+
+def excluir_celular(request, id):
+    celular = get_object_or_404(
+        Celular.objects.select_related('equipamento'),
+        id=id
+    )
+
+    if request.method == 'POST':
+        celular.equipamento.delete()
+        return redirect('lista_celulares')
+
+    return render(
+        request,
+        'assistencia/excluir_celular.html',
+        {'celular': celular}
+    )
+
+# Funções para gerenciar serviços
+
+def cadastro_servico(request):
+    if request.method == 'POST':
+        descricao = request.POST.get('descricao')
+        valor = request.POST.get('valor')
+
+        Servico.objects.create(
+            descricao=descricao,
+            valor=valor
+        )
+
+        return redirect('lista_servicos')
+
+    return render(request, 'assistencia/cadastro_servico.html')
+
+
+def lista_servicos(request):
+    servicos = Servico.objects.all()
+
+    return render(
+        request,
+        'assistencia/lista_servicos.html',
+        {'servicos': servicos}
+    )
+
+
+def editar_servico(request, id):
+    servico = get_object_or_404(Servico, id=id)
+
+    if request.method == 'POST':
+        servico.descricao = request.POST.get('descricao')
+        servico.valor = request.POST.get('valor')
+        servico.save()
+
+        return redirect('lista_servicos')
+
+    return render(
+        request,
+        'assistencia/editar_servico.html',
+        {'servico': servico}
+    )
+
+
+def excluir_servico(request, id):
+    servico = get_object_or_404(Servico, id=id)
+
+    if request.method == 'POST':
+        servico.delete()
+        return redirect('lista_servicos')
+
+    return render(
+        request,
+        'assistencia/excluir_servico.html',
+        {'servico': servico}
+    )
+
+# Funções para gerenciar ordens de serviço
+
+def cadastro_ordem_servico(request):
+    if request.method == 'POST':
+        cliente = get_object_or_404(
+            Cliente,
+            id=request.POST.get('cliente')
+        )
+
+        funcionario = get_object_or_404(
+            Funcionario,
+            id=request.POST.get('funcionario')
+        )
+
+        equipamento = get_object_or_404(
+            Equipamento,
+            id=request.POST.get('equipamento')
+        )
+
+        servico = get_object_or_404(
+            Servico,
+            id=request.POST.get('servico')
+        )
+
+        status = request.POST.get('status')
+
+        OrdemServico.objects.create(
+            cliente=cliente,
+            funcionario=funcionario,
+            equipamento=equipamento,
+            servico=servico,
+            status=status,
+            valor=servico.valor
+        )
+
+        return redirect('lista_ordens_servico')
+
+    return render(
+        request,
+        'assistencia/cadastro_ordem_servico.html',
+        {
+            'clientes': Cliente.objects.all(),
+            'funcionarios': Funcionario.objects.all(),
+            'equipamentos': Equipamento.objects.all(),
+            'servicos': Servico.objects.all(),
+            'status_choices': OrdemServico.STATUS_CHOICES
+        }
+    )
+def lista_ordens_servico(request):
+    ordens = OrdemServico.objects.select_related(
+        'cliente',
+        'funcionario',
+        'equipamento',
+        'servico'
+    ).all()
+
+    return render(
+        request,
+        'assistencia/lista_ordens_servico.html',
+        {'ordens': ordens}
+    )
+
+def editar_ordem_servico(request, numero):
+    ordem = get_object_or_404(
+        OrdemServico.objects.select_related(
+            'cliente',
+            'funcionario',
+            'equipamento',
+            'servico'
+        ),
+        numero=numero
+    )
+
+    if request.method == 'POST':
+        ordem.cliente = get_object_or_404(
+            Cliente,
+            id=request.POST.get('cliente')
+        )
+
+        ordem.funcionario = get_object_or_404(
+            Funcionario,
+            id=request.POST.get('funcionario')
+        )
+
+        ordem.equipamento = get_object_or_404(
+            Equipamento,
+            id=request.POST.get('equipamento')
+        )
+
+        ordem.servico = get_object_or_404(
+            Servico,
+            id=request.POST.get('servico')
+        )
+
+        ordem.status = request.POST.get('status')
+        ordem.valor = ordem.servico.valor
+
+        ordem.save()
+
+        return redirect('lista_ordens_servico')
+
+    return render(
+        request,
+        'assistencia/editar_ordem_servico.html',
+        {
+            'ordem': ordem,
+            'clientes': Cliente.objects.all(),
+            'funcionarios': Funcionario.objects.all(),
+            'equipamentos': Equipamento.objects.all(),
+            'servicos': Servico.objects.all(),
+            'status_choices': OrdemServico.STATUS_CHOICES
+        }
+    )
+def excluir_ordem_servico(request, numero):
+    ordem = get_object_or_404(
+        OrdemServico.objects.select_related(
+            'cliente',
+            'funcionario',
+            'equipamento',
+            'servico'
+        ),
+        numero=numero
+    )
+
+    if request.method == 'POST':
+        ordem.delete()
+        return redirect('lista_ordens_servico')
+
+    return render(
+        request,
+        'assistencia/excluir_ordem_servico.html',
+        {'ordem': ordem}
     )
