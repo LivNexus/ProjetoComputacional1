@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Funcionário - HelpTech</title>
+    <link rel="stylesheet" href="{% static 'assistencia/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>HelpTech</h1>
+        <p>Editar Funcionário</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/funcionarios/">Funcionários</a>
+    </nav>
+
+    <main>
+        <div class="conteudo">
+            <h2>Editar dados do funcionário</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Nome:</label><br>
+                <input type="text" name="nome" value="{{ funcionario.nome }}" required><br><br>
+
+                <label>CPF:</label><br>
+                <input type="text" name="cpf" value="{{ funcionario.cpf }}" maxlength="14" required><br><br>
+
+                <label>Telefone:</label><br>
+                <input type="text" name="telefone" value="{{ funcionario.telefone }}" required><br><br>
+
+                <label>Matrícula:</label><br>
+                <input type="number" name="matricula" value="{{ funcionario.matricula }}" min="1" required><br><br>
+
+                <label>Especialidade:</label><br>
+                <input type="text" name="especialidade" value="{{ funcionario.especialidade }}" required><br><br>
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
